@@ -6,14 +6,14 @@ function bouquet(){
   if(made)return;
   if(!window.THREE){$('note').textContent='The flowers couldn’t load. Check your connection and reload.';return}
   made=true;
-  const T=THREE,el=$('art'),W=el.clientWidth,H=500;
-  const R=new T.WebGLRenderer({antialias:true,alpha:true});R.setPixelRatio(Math.min(devicePixelRatio,2));R.setSize(W,H);el.appendChild(R.domElement);
+  const T=THREE,el=$('art'),W=el.clientWidth,H=Math.min(500,Math.round(innerHeight*.65));
+  const R=new T.WebGLRenderer({antialias:true,alpha:true});R.setPixelRatio(Math.min(devicePixelRatio,1.5));R.setSize(W,H);el.style.height=H+'px';el.appendChild(R.domElement);
   const scene=new T.Scene(),cam=new T.PerspectiveCamera(40,W/H,.1,100);
-  cam.position.set(0,1,Math.max(14,6.2/(.364*W/H)));cam.lookAt(0,.3,0);
+  cam.position.set(0,1,Math.max(14,7/(.364*W/H)));cam.lookAt(0,.3,0);
   scene.add(new T.HemisphereLight(0xffffff,0x442244,.7));
   const sun=new T.DirectionalLight(0xffffff,.55);sun.position.set(5,6,4);sun.intensity=.85;scene.add(sun);
   const rim=new T.PointLight(0xff9ec4,.8,30);rim.position.set(-6,2,-3);scene.add(rim);
-  R.shadowMap.enabled=true;sun.castShadow=true;sun.shadow.bias=-.002;sun.shadow.mapSize.set(1024,1024);Object.assign(sun.shadow.camera,{left:-6,right:6,top:6,bottom:-6});
+  R.shadowMap.enabled=innerWidth>600;sun.castShadow=true;sun.shadow.bias=-.002;sun.shadow.mapSize.set(1024,1024);Object.assign(sun.shadow.camera,{left:-6,right:6,top:6,bottom:-6});
   const all=new T.Group();scene.add(all);
   const mat=c=>new T.MeshStandardMaterial({color:c,side:T.DoubleSide,roughness:.55});
   const petal=(w,l,curl,cup,m,pt)=>{
@@ -113,5 +113,7 @@ leaves.forEach(l=>l.onclick=e=>{if(!e.target.closest('button,video'))turn(page+1
 $('next').onclick=()=>turn(page+1);$('prev').onclick=()=>turn(page-1);turn(0);
 const lp=document.querySelector('.letterpage'),fit=()=>{if(!lp.clientHeight)return;let n=18;lp.style.fontSize=n+'px';while(lp.scrollHeight>lp.clientHeight&&n>9)lp.style.fontSize=(n-=.5)+'px'};
 document.fonts.ready.then(fit);addEventListener('resize',fit);
+let sx=null;$('book').addEventListener('touchstart',e=>sx=e.touches[0].clientX,{passive:true});
+$('book').addEventListener('touchend',e=>{if(sx===null)return;const d=e.changedTouches[0].clientX-sx;sx=null;if(Math.abs(d)>40&&!e.target.closest('video'))turn(page+(d<0?1:-1))},{passive:true});
 $('give').onclick=()=>{show('c');bouquet()};
 $('back').onclick=()=>{turn(0);show('a')};

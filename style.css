@@ -74,3 +74,10 @@ svg{width:100%;height:auto;overflow:visible}
 .sheet{position:absolute;inset:0;z-index:20;transform-style:preserve-3d;transform-origin:left center;pointer-events:none;will-change:transform}
 .sheet>.leaf{box-shadow:none}
 .sheet>.verso{transform:rotateY(180deg);transform-origin:center;border-radius:12px 3px 3px 12px}
+html,body{overflow-x:hidden}
+.pill{min-height:48px;touch-action:manipulation}
+#book{touch-action:pan-y}
+@media(max-width:600px) and (orientation:portrait){
+#book,#book.spread{width:calc(100% - 28px);margin:6px 8px 18px 20px;height:min(640px,calc(100vh - 150px));height:min(640px,calc(100dvh - 150px))}
+.leaf,.letterpage{padding:20px}
+.pill{padding:8px 16px}}
