@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>A letter for you</title>
+<meta name="claude:search" content="An interactive love letter: tap the envelope to read it, then watch a bouquet bloom and tap each flower for a small note. Soft blue and pink, handwritten style.">
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600&family=Newsreader:opsz,wght@6..72,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<section class="on" id="a">
+  <div id="book">
+    <div class="leaf cover"><h1>For you,<br>my love</h1><p>From Z ♥</p><p>Tap to open</p></div>
+    <div class="leaf letterpage"><h2>My lovey,</h2>
+      <p>Some days I don’t say much, but you’re still on my mind. I think about the way you make me laugh, and how a normal day feels lighter once I’ve talked to you.</p>
+      <p>You’re so good with words and art. I see the care you put into what you make, and I admire it more than I probably tell you. I hope you never doubt how talented you are.</p>
+      <p>I’m not perfect, and there will be times when I get things wrong. When that happens, I want to listen, understand and make it right, because you matter to me more than being right does.</p>
+      <p>I want to be there for the small things too: your random stories, your unfinished drawings, your tired days and your happy ones. You don’t have to be at your best for me to love you.</p>
+      <p>Thank you for being part of my life. If I could choose again, I’d still choose you.</p>
+      <p>I love you.</p>
+      <p>Yours,<br>Z</p>
+    </div>
+    <div class="leaf pics"></div>
+    <div class="leaf pics"></div>
+    <div class="leaf end"><h2>One more thing…</h2><button class="pill" id="give">Get your flowers</button></div>
+  </div>
+  <button class="pill" id="prev">Previous page</button> <button class="pill" id="next">Next page</button>
+</section>
+<section id="c">
+  <h2>These ones won’t wilt</h2>
+  <div id="art" style="width:100%;height:500px;touch-action:none;cursor:grab"></div>
+  <p>Drag to turn. Tap the flowers, penguins and capybaras.</p>
+  <button class="pill" id="add">Add a flower</button> <button class="pill" id="hug">Send hearts</button>
+  <p class="note" id="note" aria-live="polite">Tap a flower</p>
+  <button class="pill" id="back">Open the book again</button>
+</section>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="script.js"></script>
+</body>
+</html>
